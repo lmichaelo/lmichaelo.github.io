@@ -27,6 +27,7 @@
         skills: skills,
         skillGroups: DATA.skillGroups || [],
         experience: DATA.experience || [],
+        projects: DATA.projects || [],
         education: DATA.education || [],
         certifications: DATA.certifications || [],
         languages: DATA.languages || [],

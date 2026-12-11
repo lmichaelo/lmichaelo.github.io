@@ -35,9 +35,6 @@ window.PORTFOLIO = {
   --------------------------------------------------------------- */
   contact: {
     email: 'michael.ekeng990@gmail.com',
-    phoneDisplay: '+62 895-2470-5646',
-    phoneRaw: '+6289524705646',
-    whatsapp: 'https://wa.me/6289524705646?text=Hi%20Michael%2C%20I%20found%20your%20portfolio.',
     linkedin: 'https://www.linkedin.com/in/michael-aa255330b',
     linkedinLabel: 'linkedin.com/in/michael-aa255330b',
     cvPath: './assets/cv/Michael_CV_ATS.pdf',
@@ -49,7 +46,7 @@ window.PORTFOLIO = {
   --------------------------------------------------------------- */
   stats: [
     { value: '2021', label: 'Started learning software engineering' },
-    { value: '04', label: 'Professional roles & internships' },
+    { value: '03', label: 'Professional roles & internships' },
     { value: '03', label: 'Focus domains: web, robotics, security' },
     { value: '03', label: 'Languages spoken' }
   ],
@@ -73,6 +70,9 @@ window.PORTFOLIO = {
     { name: 'VS Code', group: 'Tools' },
     { name: 'Microsoft Office', group: 'Tools' },
     { name: 'Data Validation', group: 'Data' },
+    { name: 'Prompt engineering', group: 'AI' },
+    { name: 'AI-assisted development', group: 'AI' },
+    { name: 'LLM workflows', group: 'AI' },
     { name: 'Cybersecurity', group: 'Security' },
     { name: 'Robotics', group: 'Robotics' },
     { name: 'Internet of Things', group: 'Other' }
@@ -86,8 +86,8 @@ window.PORTFOLIO = {
   skillGroups: [
     {
       title: 'Frontend',
-      note: 'Interfaces that are fast, tidy, and consistent across browsers.',
-      items: ['React.js', 'Vue.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI']
+      note: 'Interfaces that stay fast, tidy, and consistent across browsers.',
+      items: ['React.js', 'Vue.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Tailwind CSS']
     },
     {
       title: 'Backend & Data',
@@ -95,19 +95,19 @@ window.PORTFOLIO = {
       items: ['Laravel', 'PHP', 'Blade', 'Data Validation', 'Data Migration']
     },
     {
-      title: 'Robotics & IoT',
-      note: 'Classroom and hands-on builds, from logic to sensors.',
-      items: ['Robotics', 'Internet of Things', 'Teaching']
+      title: 'AI & Automation',
+      note: 'Prompt-first workflows for building, refactoring, and research.',
+      items: ['Prompt engineering', 'AI-assisted development', 'LLM workflows', 'Context design', 'Automation']
     },
     {
-      title: 'Security',
-      note: 'Foundations from the Cisco Networking Academy.',
-      items: ['Cybersecurity']
+      title: 'Robotics & Security',
+      note: 'Hands-on builds, plus Cisco-grade security foundations.',
+      items: ['Robotics', 'IoT', 'Cybersecurity']
     },
     {
-      title: 'Tools & Collaboration',
-      note: 'Version control and team documentation workflows.',
-      items: ['Git', 'GitHub', 'VS Code', 'Microsoft Office']
+      title: 'Engineering',
+      note: 'Version control and the day-to-day delivery workflow.',
+      items: ['Git', 'GitHub', 'VS Code']
     }
   ],
 
@@ -158,29 +158,9 @@ window.PORTFOLIO = {
     },
     {
       id: 'ciptadra',
-      role: 'Frontend Developer',
-      company: 'PT Ciptadra Softindo',
-      type: 'Internship',
-      period: 'Jan 2024 — Mar 2024',
-      duration: '3 mos',
-      year: '2024',
-      location: 'Depok, West Java',
-      mode: '',
-      current: false,
-      summary:
-        'Built Laravel-based E-Office pages and managed code versioning through Git branches.',
-      achievements: [
-        'Contributed to the development of website pages using Laravel.',
-        'Managed version control by committing code to Git branches.',
-        'Helped implement E-Office features that improved document management and internal communication.'
-      ],
-      stack: ['Laravel', 'PHP', 'Git', 'E-Office']
-    },
-    {
-      id: 'junior',
       role: 'Junior Programmer',
       company: 'PT Ciptadra Softindo',
-      type: 'Internship',
+      type: 'Internship · PKL',
       period: 'Jan 2023 — Mar 2023',
       duration: '3 mos',
       year: '2023',
@@ -188,9 +168,24 @@ window.PORTFOLIO = {
       mode: '',
       current: false,
       summary:
-        'An early programming role with the same team before moving into frontend development.',
+        'Vocational-school internship (PKL) — the first professional placement, and the starting point of everything after it.',
       achievements: [],
       stack: ['Programming', 'Git', 'Teamwork']
+    }
+  ],
+
+  /* ---------------------------------------------------------------
+     5b. PROJECTS — things built and owned
+  --------------------------------------------------------------- */
+  projects: [
+    {
+      name: 'Purecraft Coffee',
+      url: 'https://purecraft.coffee',
+      meta: 'purecraft.coffee',
+      role: 'Owner & builder',
+      description:
+        'Single-origin and micro-lot roastery in Bogor. Owned end to end — brand, storefront, and the front end behind it, built on the same stack as this page.',
+      tags: ['Web development', 'Brand', 'Front-end']
     }
   ],
 
