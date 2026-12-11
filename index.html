@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Michael — Developer · Web, Robotics &amp; Cybersecurity</title>
+  <meta name="description" content="Portfolio of Michael, a developer in Bogor, Indonesia working across web engineering (React.js, Vue.js, Laravel), robotics & IoT teaching, and cybersecurity foundations from Cisco Networking Academy." />
+  <meta name="author" content="Michael" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Michael — Developer · Web, Robotics &amp; Cybersecurity" />
+  <meta property="og:description" content="Developer working across web engineering, robotics & IoT, and cybersecurity." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Ctext x='50' y='70' font-family='Helvetica,Arial' font-weight='600' font-size='54' fill='%239EE7C1' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0A0A0B',
+            panel: '#0E0E10',
+            ink: '#F4F4F2',
+            dim: '#9A9AA2',
+            accent: '#9EE7C1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Bricolage Grotesque"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body x-data="page" @keydown.escape.window="openId = null" :class="openId ? 'no-scroll' : ''" class="bg-base text-ink antialiased">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <a href="#work" class="skip-link">Skip to experience</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="site-head">
+    <div class="wrap flex h-14 items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="mark">M</span>
+        <span class="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-dim sm:block">Michael</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 font-mono text-[11px] uppercase tracking-[0.14em] text-dim md:flex" aria-label="Primary">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#credentials" class="nav-link">School</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span class="status hidden sm:inline-flex"><i></i>Open to work</span>
+        <a :href="contact.cvPath" download class="btn btn--solid">
+          <span>CV</span>
+          <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap pb-2 pt-5 md:pt-7">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="grid grid-cols-1 gap-3 lg:grid-cols-12">
+
+      <!-- Identity -->
+      <article class="panel col-span-1 flex flex-col justify-between p-6 md:p-8 lg:col-span-8" data-hero data-spotlight>
+        <div class="flex items-center justify-between gap-3">
+          <p class="label whitespace-nowrap" x-text="profile.role"></p>
+          <p class="label text-faint hidden sm:block" x-text="profile.location"></p>
+        </div>
+
+        <div class="mt-7 md:mt-9">
+          <h1 class="font-display text-[clamp(3.1rem,9vw,5.6rem)] font-medium leading-[0.88] tracking-[-0.04em]">
+            <span x-text="profile.name"></span><span class="text-accent">.</span>
+          </h1>
+          <p class="mt-4 max-w-[52ch] text-[14.5px] leading-[1.6] text-[#B4B4BB]" x-text="profile.tagline"></p>
+
+          <div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-white/6 pt-4 sm:grid-cols-3">
+            <template x-for="(d, i) in disciplines" :key="d.label">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-[10px] text-accent/70" x-text="String(i + 1).padStart(2,'0')"></span>
+                <span class="min-w-0">
+                  <span class="block text-[12.5px] font-medium leading-tight text-ink/90" x-text="d.label"></span>
+                  <span class="mt-0.5 block text-[10.5px] leading-snug text-faint" x-text="d.note"></span>
+                </span>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-2">
+          <a :href="contact.cvPath" download class="btn btn--solid">
+            Download CV
+            <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button type="button" class="btn btn--ghost" @click="copyEmail()" :aria-label="'Copy email ' + contact.email">
+            <span x-text="copyLabel"></span>
+          </button>
+          <a :href="contact.linkedin" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+          <a :href="contact.whatsapp" target="_blank" rel="noopener" class="btn btn--ghost">WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Portrait + facts -->
+      <div class="col-span-1 grid gap-3 lg:col-span-4">
+        <article class="panel relative flex items-center gap-4 overflow-hidden p-5" data-spotlight>
+          <template x-if="profile.photo">
+            <img :src="profile.photo" :alt="'Portrait of ' + profile.name" class="h-16 w-16 shrink-0 rounded-xl object-cover" />
+          </template>
+          <template x-if="!profile.photo">
+            <div class="avatar">M</div>
+          </template>
+          <div class="min-w-0">
+            <p class="font-display text-[1.15rem] font-medium leading-tight" x-text="profile.name"></p>
+            <p class="mt-1 text-[12px] text-dim" x-text="profile.role"></p>
+            <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-faint" x-text="profile.timezone"></p>
+          </div>
+          <div class="orb" aria-hidden="true"></div>
+        </article>
+
+        <article class="panel p-5" data-spotlight>
+          <dl class="grid gap-2.5 text-[12px]">
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="label">Email</dt>
+              <dd class="truncate text-[11.5px] text-ink/80" x-ref="emailText" x-text="contact.email"></dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="label">Phone</dt>
+              <dd class="text-[11.5px] text-ink/80" x-text="contact.phoneDisplay"></dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="label">Based in</dt>
+              <dd class="text-right text-[11.5px] text-ink/80">Bogor, ID</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== STATS STRIP ===================== -->
+    <section class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="At a glance">
+      <template x-for="s in stats" :key="s.label">
+        <div class="panel px-5 py-4" data-spotlight>
+          <p class="font-display text-[1.5rem] leading-none text-ink" x-text="s.value"></p>
+          <p class="mt-1.5 text-[11px] leading-snug text-dim" x-text="s.label"></p>
+        </div>
+      </template>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee mt-3" aria-hidden="true">
+      <div class="marquee__track">
+        <template x-for="(s, i) in marquee" :key="i">
+          <span class="marquee__item">
+            <span x-text="s"></span>
+            <i class="marquee__sep">/</i>
+          </span>
+        </template>
+      </div>
+    </div>
+
+    <!-- ===================== ABOUT + SKILLS ===================== -->
+    <section id="about" class="mt-8 grid grid-cols-1 gap-3 md:mt-10 lg:grid-cols-12">
+
+      <article class="panel col-span-1 p-6 md:p-8 lg:col-span-7" data-spotlight data-reveal>
+        <div class="flex items-center gap-3">
+          <span class="label text-accent">01</span>
+          <span class="h-px flex-1 bg-white/8"></span>
+          <span class="label">About</span>
+        </div>
+        <h2 class="mt-4 font-display text-[clamp(1.5rem,3.4vw,2.05rem)] font-medium leading-[1.12] tracking-[-0.02em]">
+          Comfortable across <span class="text-accent">web, robotics,<br class="hidden sm:block" /> and security</span>.
+        </h2>
+        <p class="mt-4 max-w-[62ch] text-[13.5px] leading-[1.7] text-[#A9A9B1]" x-text="profile.summary"></p>
+
+        <ul class="mt-5 grid gap-2 border-t border-white/6 pt-4 sm:grid-cols-3">
+          <template x-for="(f, i) in focus" :key="f">
+            <li class="flex gap-2.5 text-[12px] leading-snug text-dim">
+              <span class="font-mono text-[10px] text-accent/70" x-text="String(i + 1).padStart(2,'0')"></span>
+              <span x-text="f"></span>
+            </li>
+          </template>
+        </ul>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-white/6 pt-3">
+          <span class="label text-faint">Also into</span>
+          <template x-for="i in interests" :key="i">
+            <span class="tag" x-text="i"></span>
+          </template>
+        </div>
+      </article>
+
+      <article class="panel col-span-1 p-6 md:p-8 lg:col-span-5" data-spotlight data-reveal>
+        <div class="flex items-center gap-3">
+          <span class="label text-accent">02</span>
+          <span class="h-px flex-1 bg-white/8"></span>
+          <span class="label" x-text="String(skills.length).padStart(2,'0') + ' skills'"></span>
+        </div>
+        <div class="mt-4 grid gap-4">
+          <template x-for="g in skillGroups" :key="g.title">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-faint" x-text="g.title"></p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <template x-for="item in g.items" :key="item">
+                  <span class="tag" x-text="item"></span>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="work" class="mt-8 md:mt-10">
+      <div class="flex items-end justify-between gap-4 px-1">
+        <div class="flex flex-1 items-center gap-3">
+          <span class="label text-accent">03</span>
+          <span class="h-px flex-1 bg-white/8"></span>
+          <h2 class="label">Experience</h2>
+        </div>
+        <p class="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-faint sm:block">Click a row</p>
+      </div>
+
+      <ol class="mt-3 grid gap-2">
+        <template x-for="job in experience" :key="job.id">
+          <li data-reveal>
+            <button type="button" class="exp group" @click="openId = job.id" :aria-label="'View details for ' + job.role + ' at ' + job.company">
+              <span class="exp__year">
+                <span x-text="job.year"></span>
+                <span class="block text-faint" x-text="job.duration"></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span class="font-display text-[1.12rem] font-medium leading-tight text-ink transition-colors duration-300 group-hover:text-accent" x-text="job.role"></span>
+                  <span class="badge" x-show="job.current">Current</span>
+                </span>
+                <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-dim">
+                  <span class="text-ink/75" x-text="job.company"></span>
+                  <span class="text-white/15">/</span>
+                  <span x-text="job.type"></span>
+                  <span class="text-white/15">/</span>
+                  <span x-text="job.location"></span>
+                </span>
+                <span class="mt-1.5 block max-w-[78ch] text-[12.5px] leading-[1.6] text-[#8F8F97]" x-text="job.summary"></span>
+              </span>
+              <span class="exp__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M12 4H6m6 0v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </li>
+        </template>
+      </ol>
+    </section>
+
+    <!-- ===================== CREDENTIALS ===================== -->
+    <section id="credentials" class="mt-8 md:mt-10">
+      <div class="flex items-center gap-3 px-1">
+        <span class="label text-accent">04</span>
+        <span class="h-px flex-1 bg-white/8"></span>
+        <h2 class="label">Education &amp; credentials</h2>
+      </div>
+
+      <div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+
+        <article class="panel p-5 md:p-6" data-spotlight data-reveal>
+          <p class="label text-faint">Education</p>
+          <template x-for="edu in education" :key="edu.school">
+            <div class="mt-3">
+              <h3 class="font-display text-[1.25rem] font-medium leading-tight" x-text="edu.school"></h3>
+              <p class="mt-1 text-[12px] text-dim" x-text="edu.degree"></p>
+              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-faint" x-text="edu.period"></p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <template x-for="f in edu.focus" :key="f"><span class="tag" x-text="f"></span></template>
+              </div>
+            </div>
+          </template>
+        </article>
+
+        <article class="panel p-5 md:p-6" data-spotlight data-reveal>
+          <p class="label text-faint">Certifications</p>
+          <ul class="mt-3 divide-y divide-white/6">
+            <template x-for="c in certifications" :key="c.title">
+              <li class="py-2.5 first:pt-0 last:pb-0">
+                <p class="text-[12.5px] font-medium leading-snug text-ink/90" x-text="c.title"></p>
+                <p class="mt-0.5 flex items-center justify-between gap-3 text-[11px] text-dim">
+                  <span class="truncate" x-text="c.issuer"></span>
+                  <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-faint" x-text="c.date"></span>
+                </p>
+              </li>
+            </template>
+          </ul>
+        </article>
+
+        <article class="panel p-5 md:p-6" data-spotlight data-reveal>
+          <p class="label text-faint">Languages</p>
+          <div class="mt-4 grid gap-4">
+            <template x-for="l in languages" :key="l.name">
+              <div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-[12.5px] font-medium text-ink/90" x-text="l.name"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint" x-text="l.level"></span>
+                </div>
+                <div class="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-white/8">
+                  <span class="lang-bar block h-full rounded-full bg-accent" :style="`--w:${l.value}%`"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+          <p class="mt-5 border-t border-white/6 pt-3 text-[11px] leading-snug text-faint">Indonesian is my native language; English and Japanese levels follow the CV and certificates.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="mt-8 md:mt-10">
+      <div class="flex items-center gap-3 px-1">
+        <span class="label text-accent">05</span>
+        <span class="h-px flex-1 bg-white/8"></span>
+        <h2 class="label">Contact</h2>
+      </div>
+
+      <div class="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
+
+        <article class="panel col-span-1 p-6 md:p-8 lg:col-span-7" data-spotlight data-reveal>
+          <h2 class="font-display text-[clamp(1.9rem,5vw,3.1rem)] font-medium leading-[0.98] tracking-[-0.03em]">
+            Let's build <span class="text-accent">something.</span>
+          </h2>
+          <p class="mt-3 max-w-[48ch] text-[13px] leading-[1.65] text-[#A9A9B1]">
+            Open to frontend and web developer roles, as well as project collaborations. I usually reply within 24 hours.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a :href="contact.whatsapp" target="_blank" rel="noopener" class="btn btn--solid">
+              WhatsApp
+              <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h7v7m0-7L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a :href="'mailto:' + contact.email" class="btn btn--ghost">Send email</a>
+            <a :href="contact.linkedin" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+          </div>
+        </article>
+
+        <article class="panel col-span-1 flex flex-col justify-between p-6 md:p-8 lg:col-span-5" data-spotlight data-reveal>
+          <div>
+            <p class="label text-faint">Email — click to copy</p>
+            <button type="button" class="copy-mail mt-2 w-full text-left" @click="copyEmail()" aria-live="polite">
+              <span class="flex items-center justify-between gap-3">
+                <span class="min-w-0 truncate font-display text-[1.05rem] font-medium tracking-[-0.01em] text-ink md:text-[1.15rem]" x-ref="emailText" x-text="contact.email"></span>
+                <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-accent/80" x-text="feedback ? copyLabel : 'Copy'"></span>
+              </span>
+            </button>
+          </div>
+
+          <a :href="contact.cvPath" download class="btn btn--ghost mt-5 w-full justify-center">
+            Download CV — PDF
+            <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="mt-8 border-t border-white/6 md:mt-10">
+    <div class="wrap flex flex-col items-start justify-between gap-2 py-5 font-mono text-[10px] uppercase tracking-[0.1em] text-faint sm:flex-row sm:items-center">
+      <p>© <span x-text="year"></span> Michael — Web Developer</p>
+      <p>HTML · Tailwind · Alpine.js · GSAP</p>
+    </div>
+  </footer>
+
+  <!-- ===================== EXPERIENCE DRAWER ===================== -->
+  <div x-show="openId" x-cloak class="drawer" role="dialog" aria-modal="true" :aria-label="selected ? selected.role : 'Experience details'">
+    <div class="drawer__backdrop" @click="openId = null"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"></div>
+
+    <aside class="drawer__panel"
+           x-transition:enter="transition ease-[cubic-bezier(.22,1,.36,1)] duration-500"
+           x-transition:enter-start="translate-x-full"
+           x-transition:enter-end="translate-x-0"
+           x-transition:leave="transition ease-in duration-250"
+           x-transition:leave-start="translate-x-0"
+           x-transition:leave-end="translate-x-full">
+      <template x-if="selected">
+        <div class="flex h-full flex-col">
+          <div class="flex items-start justify-between gap-4 border-b border-white/8 px-6 py-4">
+            <div class="min-w-0">
+              <p class="label text-accent" x-text="selected.type + ' · ' + selected.duration"></p>
+              <h3 class="mt-1.5 font-display text-[1.45rem] font-medium leading-tight" x-text="selected.role"></h3>
+              <p class="mt-1 text-[12px] text-dim" x-text="selected.company"></p>
+            </div>
+            <button type="button" class="close-btn" @click="openId = null" aria-label="Close details">
+              <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto px-6 py-5">
+            <dl class="grid grid-cols-2 gap-4 text-[12px]">
+              <div><dt class="label text-faint">Period</dt><dd class="mt-1 text-ink/85" x-text="selected.period"></dd></div>
+              <div><dt class="label text-faint">Location</dt><dd class="mt-1 text-ink/85" x-text="selected.location"></dd></div>
+            </dl>
+
+            <p class="mt-5 text-[13px] leading-[1.65] text-[#B4B4BB]" x-text="selected.summary"></p>
+
+            <div class="mt-5" x-show="selected.achievements.length">
+              <p class="label text-faint">Highlights</p>
+              <ul class="mt-2 grid gap-2.5">
+                <template x-for="(a, i) in selected.achievements" :key="i">
+                  <li class="flex gap-2.5 text-[12.5px] leading-[1.6] text-[#A9A9B1]">
+                    <span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent/70"></span>
+                    <span x-text="a"></span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+
+            <div class="mt-5">
+              <p class="label text-faint">Tools &amp; skills</p>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <template x-for="t in selected.stack" :key="t"><span class="tag" x-text="t"></span></template>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-white/8 px-6 py-4">
+            <a :href="contact.cvPath" download class="btn btn--ghost w-full justify-center">Open full CV</a>
+          </div>
+        </div>
+      </template>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" :class="{ 'is-on': feedback }" role="status" aria-live="polite">
+    <svg viewBox="0 0 12 12" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 6.2 4.4 9 10.5 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span x-text="toastText"></span>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="./assets/js/data.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./assets/js/animations.js"></script>
+</body>
+</html>
